@@ -7,282 +7,60 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
         body { background: #f5f6fa; color: #333; }
-
-        .topbar {
-            background: linear-gradient(90deg, #003366 0%, #0056b3 100%);
-            color: white;
-            padding: 14px 32px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+        .topbar { background: linear-gradient(90deg, #003366 0%, #0056b3 100%); color: white; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 3px 10px rgba(0,0,0,0.15); position: sticky; top: 0; z-index: 100; }
         .topbar-left { display: flex; align-items: center; gap: 14px; }
-        .logo-badge {
-            background: #ffd700;
-            color: #003366;
-            font-weight: 800;
-            padding: 6px 10px;
-            border-radius: 6px;
-            font-size: 16px;
-        }
+        .logo-badge { background: #ffd700; color: #003366; font-weight: 800; padding: 6px 10px; border-radius: 6px; font-size: 16px; }
         .topbar-title h1 { font-size: 18px; font-weight: 700; }
         .topbar-title p { font-size: 11px; color: #cce0ff; }
-
         .topbar-right { display: flex; align-items: center; gap: 16px; }
-        .user-pill {
-            background: rgba(255,255,255,0.15);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 13px;
-            border: 1px solid rgba(255,255,255,0.3);
-        }
-        .btn-logout {
-            background: #ee4d2d;
-            color: white;
-            text-decoration: none;
-            padding: 7px 14px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: 600;
-            transition: 0.2s;
-        }
+        .user-pill { background: rgba(255,255,255,0.15); padding: 6px 14px; border-radius: 20px; font-size: 13px; border: 1px solid rgba(255,255,255,0.3); }
+        .btn-logout { background: #ee4d2d; color: white; text-decoration: none; padding: 7px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; transition: 0.2s; }
         .btn-logout:hover { background: #d73211; }
-
-        .sub-banner {
-            background: #fff8e6;
-            border-bottom: 1px solid #ffe58f;
-            padding: 10px 32px;
-            font-size: 13px;
-            color: #874d00;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .container {
-            max-width: 1180px;
-            margin: 25px auto;
-            padding: 0 20px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 22px;
-        }
+        .sub-banner { background: #fff8e6; border-bottom: 1px solid #ffe58f; padding: 10px 32px; font-size: 13px; color: #874d00; display: flex; justify-content: space-between; align-items: center; }
+        .container { max-width: 1180px; margin: 25px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
         .full-width { grid-column: 1 / -1; }
-
-        .card {
-            background: #ffffff;
-            border-radius: 10px;
-            padding: 22px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-            border-top: 4px solid #0056b3;
-        }
+        .card { background: #ffffff; border-radius: 10px; padding: 22px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border-top: 4px solid #0056b3; }
         .card.accent-orange { border-top-color: #ee4d2d; }
-        .card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 16px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #f0f0f0;
-        }
+        .card.accent-green { border-top-color: #28a745; }
+        .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #f0f0f0; }
         .card-header h3 { font-size: 16px; color: #003366; font-weight: 700; }
-        .step-tag {
-            background: #e6f4ff;
-            color: #0056b3;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 8px;
-            border-radius: 4px;
-        }
+        .step-tag { background: #e6f4ff; color: #0056b3; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
         .step-tag.orange { background: #fff2e8; color: #ee4d2d; }
-
+        .step-tag.green { background: #f6ffed; color: #389e0d; }
         .form-group { margin-bottom: 14px; }
         label { display: block; font-size: 13px; font-weight: 600; color: #444; margin-bottom: 6px; }
-        select, input[type="file"], input[type="text"] {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #d9d9d9;
-            border-radius: 6px;
-            font-size: 13px;
-            background: #fafafa;
-        }
-        select[multiple] {
-            min-height: 86px;
-            padding: 6px 10px;
-        }
-        select:focus, input:focus { outline: none; border-color: #0056b3; background: #fff; }
-
-        .btn-primary {
-            background: #ee4d2d;
-            color: white;
-            border: none;
-            padding: 10px 16px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s;
-        }
+        select, input[type="file"], input[type="text"], textarea { width: 100%; padding: 10px 12px; border: 1px solid #d9d9d9; border-radius: 6px; font-size: 13px; background: #fafafa; }
+        textarea { font-family: monospace; font-size: 11px; min-height: 92px; }
+        select[multiple] { min-height: 86px; padding: 6px 10px; }
+        select:focus, input:focus, textarea:focus { outline: none; border-color: #0056b3; background: #fff; }
+        .btn-primary { background: #ee4d2d; color: white; border: none; padding: 10px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s; }
         .btn-primary:hover { background: #d73211; }
-
-        .btn-blue {
-            background: #0056b3;
-            color: white;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s;
-            width: 100%;
-        }
+        .btn-blue { background: #0056b3; color: white; border: none; padding: 10px 18px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s; width: 100%; }
         .btn-blue:hover { background: #003d80; }
-
-        .btn-approve {
-            background: #28a745;
-            color: white;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-        }
+        .btn-approve { background: #28a745; color: white; border: none; padding: 8px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-block; }
         .btn-approve:hover { background: #218838; }
-
-        .btn-mini {
-            background: #0056b3;
-            color: white;
-            border: none;
-            padding: 6px 9px;
-            border-radius: 5px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-        }
+        .btn-mini { background: #0056b3; color: white; border: none; padding: 6px 9px; border-radius: 5px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-block; }
         .btn-mini:hover { background: #003d80; }
-
-        .btn-mini-alt {
-            background: #595959;
-            color: white;
-            border: none;
-            padding: 6px 9px;
-            border-radius: 5px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-        }
+        .btn-mini-alt { background: #595959; color: white; border: none; padding: 6px 9px; border-radius: 5px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
         .btn-mini-alt:hover { background: #333; }
-
         table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-        th {
-            background: #f0f5ff;
-            color: #003366;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            padding: 10px 12px;
-            text-align: left;
-            border-bottom: 2px solid #d6e4ff;
-        }
-        td {
-            padding: 12px;
-            border-bottom: 1px solid #f0f0f0;
-            font-size: 13px;
-            vertical-align: middle;
-        }
-        .badge-status {
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: 700;
-            display: inline-block;
-        }
+        th { background: #f0f5ff; color: #003366; font-size: 12px; font-weight: 700; text-transform: uppercase; padding: 10px 12px; text-align: left; border-bottom: 2px solid #d6e4ff; }
+        td { padding: 12px; border-bottom: 1px solid #f0f0f0; font-size: 13px; vertical-align: middle; }
+        .badge-status { padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; display: inline-block; }
         .status-pending { background: #fff7e6; color: #d46b08; border: 1px solid #ffd591; }
         .status-approved { background: #f6ffed; color: #389e0d; border: 1px solid #b7eb8f; }
-
-        .key-copy-box {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-            flex-wrap: wrap;
-            margin-top: 6px;
-        }
-        .key-copy-box input {
-            font-family: monospace;
-            font-size: 11px;
-            background: #f6ffed;
-            border: 1px solid #b7eb8f;
-            color: #135200;
-            padding: 6px 8px;
-            min-width: 140px;
-            flex: 1;
-        }
-        .btn-copy {
-            background: #003366;
-            color: white;
-            border: none;
-            padding: 6px 10px;
-            border-radius: 5px;
-            font-size: 11px;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-        }
+        .key-copy-box { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+        .key-copy-box input { font-family: monospace; font-size: 11px; background: #f6ffed; border: 1px solid #b7eb8f; color: #135200; padding: 6px 8px; min-width: 140px; flex: 1; }
+        .btn-copy { background: #003366; color: white; border: none; padding: 6px 10px; border-radius: 5px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; }
         .btn-copy:hover { background: #0056b3; }
-
-        .note-box {
-            background: #f8fafc;
-            border-left: 3px solid #0056b3;
-            padding: 7px 10px;
-            border-radius: 4px;
-            font-size: 12px;
-            color: #334155;
-            margin-bottom: 8px;
-        }
-
-        .status-hint {
-            margin-top: 6px;
-            font-size: 12px;
-            padding: 7px 10px;
-            border-radius: 6px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            color: #475569;
-        }
-
-        .preview-box {
-            background: #0f172a;
-            color: #e2e8f0;
-            padding: 14px;
-            border-radius: 8px;
-            font-family: monospace;
-            font-size: 12px;
-            white-space: pre-wrap;
-            word-break: break-all;
-            max-height: 360px;
-            overflow-y: auto;
-            margin-top: 10px;
-        }
-        .preview-img {
-            max-width: 100%;
-            max-height: 340px;
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
-            margin-top: 10px;
-        }
-
-        @media (max-width: 850px) {
-            .container { grid-template-columns: 1fr; }
-        }
+        .note-box { background: #f8fafc; border-left: 3px solid #0056b3; padding: 7px 10px; border-radius: 4px; font-size: 12px; color: #334155; margin-bottom: 8px; }
+        .status-hint { margin-top: 6px; font-size: 12px; padding: 7px 10px; border-radius: 6px; background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; }
+        .sig-box { margin-top: 12px; padding: 12px 14px; border-radius: 8px; font-size: 12px; line-height: 1.6; }
+        .sig-valid { background: #f6ffed; border: 1px solid #b7eb8f; color: #135200; }
+        .sig-invalid { background: #fff2f0; border: 1px solid #ffccc7; color: #cf1322; }
+        .preview-box { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; font-family: monospace; font-size: 12px; white-space: pre-wrap; word-break: break-all; max-height: 360px; overflow-y: auto; margin-top: 10px; }
+        .preview-img { max-width: 100%; max-height: 340px; border-radius: 8px; border: 1px solid #e2e8f0; margin-top: 10px; }
+        @media (max-width: 850px) { .container { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -292,43 +70,45 @@
             <div class="logo-badge">HRV</div>
             <div class="topbar-title">
                 <h1>HR VAULT DASHBOARD</h1>
-                <p>Manajemen Kunci & Berbagi Berkas Aman</p>
+                <p>Manajemen Kunci, Berbagi Berkas & Tanda Tangan Digital PDF</p>
             </div>
         </div>
         <div class="topbar-right">
             <div class="user-pill">
                 Masuk sebagai: <b>{{ current_user | upper }}</b>
-                {% if users_db and current_user in users_db %}
-                    ({{ users_db[current_user].label }})
-                {% endif %}
+                {% if users_db and current_user in users_db %}({{ users_db[current_user].label }}){% endif %}
             </div>
             <a href="/logout" class="btn-logout">Keluar</a>
         </div>
     </div>
 
     <div class="sub-banner">
-        <span><b>Info:</b> File milikmu: <b>{{ my_files | length }} file</b>. Kamu bisa pilih 1 atau beberapa file saat menyetujui request.</span>
+        <span><b>Info:</b> File milikmu: <b>{{ my_files | length }} file</b>. Dokumen PDF bisa ditandatangani dengan RSA Private Key kamu saat di-upload.</span>
         <span>Total Berkas Server (.enc): <b>{{ files | length }} file</b></span>
     </div>
 
     <div class="container">
 
-        <!-- CARD 1 -->
         <div class="card">
             <div class="card-header">
                 <h3>1. Upload & Enkripsi Dokumen</h3>
-                <span class="step-tag">AES-CBC</span>
+                <span class="step-tag">AES-CBC + PDF SIGN</span>
             </div>
             <form action="/upload" method="POST" enctype="multipart/form-data">
                 <div class="form-group">
                     <label>Pilih file yang mau diamankan (PDF, KTP, Foto, Teks):</label>
                     <input type="file" name="file" required>
                 </div>
+                <div class="form-group" style="display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox" id="sign_pdf" name="sign_pdf" value="1" checked style="width: auto;">
+                    <label for="sign_pdf" style="margin: 0; font-weight: 500;">
+                        Sematkan tanda tangan digital (RSA Private Key milik <b>{{ current_user }}</b>) jika file adalah PDF
+                    </label>
+                </div>
                 <button type="submit" class="btn-blue">Upload & Enkripsi File</button>
             </form>
         </div>
 
-        <!-- CARD 2: REQUEST AKSES + NOTE BEBAS -->
         <div class="card accent-orange">
             <div class="card-header">
                 <h3>2. Request Akses ke Akun Lain</h3>
@@ -340,9 +120,7 @@
                         <label>Minta akses ke siapa?</label>
                         <select name="target_user" required>
                             {% for u in other_users %}
-                                <option value="{{ u }}">
-                                    {{ u | upper }}{% if users_db and u in users_db %} ({{ users_db[u].label }}){% endif %}
-                                </option>
+                                <option value="{{ u }}">{{ u | upper }}{% if users_db and u in users_db %} ({{ users_db[u].label }}){% endif %}</option>
                             {% endfor %}
                         </select>
                     </div>
@@ -355,7 +133,6 @@
             </form>
         </div>
 
-        <!-- CARD 3: PERMINTAAN MASUK & MULTI-FILE APPROVAL -->
         <div class="card full-width">
             <div class="card-header">
                 <h3>3. Permintaan Masuk & Persetujuan Kunci (Bisa Pilih Banyak File)</h3>
@@ -393,18 +170,13 @@
                                 {% if req.note %}
                                     <div class="note-box"><b>Note:</b> {{ req.note }}</div>
                                 {% endif %}
-
                                 {% if req.status == 'Pending' %}
                                     {% if my_files %}
                                         <form action="/share_key/{{ req.requester }}/{{ real_idx }}" method="POST" style="display: flex; gap: 10px; align-items: flex-start;">
                                             <div style="flex: 1;">
-                                                <label style="font-size: 11px; color: #555; margin-bottom: 4px;">
-                                                    Pilih file milikmu (bisa pilih lebih dari 1 pakai Ctrl/Shift):
-                                                </label>
+                                                <label style="font-size: 11px; color: #555; margin-bottom: 4px;">Pilih file milikmu (bisa pilih lebih dari 1 pakai Ctrl/Shift):</label>
                                                 <select name="files_to_share" multiple required>
-                                                    {% for f in my_files %}
-                                                        <option value="{{ f }}">{{ f }}</option>
-                                                    {% endfor %}
+                                                    {% for f in my_files %}<option value="{{ f }}">{{ f }}</option>{% endfor %}
                                                 </select>
                                             </div>
                                             <button type="submit" class="btn-approve" style="margin-top: 20px;">Setujui & Enkripsi Kunci</button>
@@ -437,17 +209,12 @@
                         {% endif %}
                     {% endfor %}
                     {% if not ns.found %}
-                        <tr>
-                            <td colspan="3" style="text-align: center; color: #888; padding: 20px;">
-                                Belum ada permintaan akses masuk untuk akun kamu saat ini.
-                            </td>
-                        </tr>
+                        <tr><td colspan="3" style="text-align: center; color: #888; padding: 20px;">Belum ada permintaan akses masuk untuk akun kamu saat ini.</td></tr>
                     {% endif %}
                 </tbody>
             </table>
         </div>
 
-        <!-- CARD 4: BUKA BERKAS BERSAMA (DROPDOWN USER & FILE DI-ACC) -->
         <div class="card full-width accent-orange">
             <div class="card-header">
                 <h3>4. Buka Berkas Bersama (Hanya File yang Di-ACC atau Kode Bagi Langsung)</h3>
@@ -459,9 +226,7 @@
                     <select id="mode-selector" onchange="handleModeOrUserChange()">
                         <option value="direct">-- Otomatis dari Kode Bagi Langsung --</option>
                         {% for u in other_users %}
-                            <option value="user:{{ u }}">
-                                {{ u | upper }}{% if users_db and u in users_db %} ({{ users_db[u].label }}){% endif %}
-                            </option>
+                            <option value="user:{{ u }}">{{ u | upper }}{% if users_db and u in users_db %} ({{ users_db[u].label }}){% endif %}</option>
                         {% endfor %}
                     </select>
                 </div>
@@ -475,19 +240,14 @@
                     <label>Paste Kode Bagi Langsung (DIR:...) atau Kunci RSA:</label>
                     <input type="text" name="encrypted_key" placeholder="Tempel kode DIR:... atau kunci RSA hasil approve..." required>
                 </div>
-                <div>
-                    <button type="submit" name="action" value="view" class="btn-blue" style="padding: 10px 14px; width: auto;">Lihat Hasil Dekripsi</button>
-                </div>
-                <div>
-                    <button type="submit" name="action" value="download" class="btn-primary" style="padding: 10px 16px;">Dekripsi & Download</button>
-                </div>
+                <div><button type="submit" name="action" value="view" class="btn-blue" style="padding: 10px 14px; width: auto;">Lihat Hasil Dekripsi</button></div>
+                <div><button type="submit" name="action" value="download" class="btn-primary" style="padding: 10px 16px;">Dekripsi & Download</button></div>
             </form>
             <div id="user-access-status" class="status-hint">
                 Mode awal: <b>Otomatis dari Kode Bagi Langsung</b>. Pilih salah satu user di dropdown kiri untuk melihat file yang sudah di-acc.
             </div>
         </div>
 
-        <!-- CARD 5: RIWAYAT ENKRIPSI & AKSES FILE -->
         <div class="card full-width">
             <div class="card-header">
                 <h3>5. Riwayat Kinerja Enkripsi & Akses File</h3>
@@ -508,7 +268,10 @@
                         {% for log in logs %}
                         {% set row_idx = loop.index0 %}
                         <tr>
-                            <td><b>{{ log.filename }}</b></td>
+                            <td>
+                                <b>{{ log.filename }}</b>
+                                {% if log.signed %}<span class="badge-status status-approved" style="margin-left: 6px;">Signed PDF</span>{% endif %}
+                            </td>
                             <td>{{ log.owner | upper }}</td>
                             <td><span class="step-tag">{{ log.relation }}</span></td>
                             <td>{{ log.size }} bytes</td>
@@ -536,58 +299,115 @@
                         </tr>
                         {% endfor %}
                     {% else %}
-                        <tr>
-                            <td colspan="5" style="text-align: center; color: #888;">Belum ada riwayat enkripsi untuk file yang kamu upload atau request aksesnya.</td>
-                        </tr>
+                        <tr><td colspan="5" style="text-align: center; color: #888;">Belum ada riwayat enkripsi untuk file yang kamu upload atau request aksesnya.</td></tr>
                     {% endif %}
                 </tbody>
             </table>
         </div>
 
-        <!-- CARD 6: PREVIEW KONTEN FILE -->
         {% if preview %}
         <div class="card full-width" id="preview-section">
             <div class="card-header">
                 <h3>6. Preview File: {{ preview.title }} — {{ preview.filename }}</h3>
                 <span class="step-tag">{{ preview.mime }} ({{ preview.size }} bytes)</span>
             </div>
-
-            {% if preview.data_url %}
-                <img src="{{ preview.data_url }}" alt="Preview Gambar" class="preview-img">
-            {% endif %}
-
+            {% if preview.data_url %}<img src="{{ preview.data_url }}" alt="Preview Gambar" class="preview-img">{% endif %}
             {% if preview.text_content is not none %}
                 <div class="preview-box">{{ preview.text_content }}</div>
             {% elif not preview.data_url %}
-                <p style="font-size: 13px; color: #555; margin-bottom: 8px;">
-                    File biner / non-teks (cuplikan hex bytes awal):
-                </p>
+                <p style="font-size: 13px; color: #555; margin-bottom: 8px;">File biner / non-teks (cuplikan hex bytes awal):</p>
                 <div class="preview-box">{{ preview.hex_preview }}</div>
             {% endif %}
         </div>
         {% endif %}
 
+        <div class="card full-width accent-green" id="verify-pdf-section">
+            <div class="card-header">
+                <h3>7. Verifikasi Tanda Tangan Digital Dokumen PDF</h3>
+                <span class="step-tag green">RSA SIGNATURE VERIFY</span>
+            </div>
+            <form action="/verify_pdf" method="POST" enctype="multipart/form-data" style="display: grid; grid-template-columns: 1.4fr 1.4fr auto; gap: 12px; align-items: end;">
+                <div>
+                    <label>Opsi A — Upload File PDF Eksternal untuk Diverifikasi:</label>
+                    <input type="file" name="pdf_file" accept=".pdf,application/pdf">
+                </div>
+                <div>
+                    <label>Opsi B — Atau Pilih Berkas PDF Terenkripsi (.enc) yang Tersedia:</label>
+                    <select name="enc_pdf_file">
+                        <option value="">-- Pilih jika tidak upload PDF eksternal --</option>
+                        {% for f in files %}<option value="{{ f }}">{{ f }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div><button type="submit" class="btn-approve" style="padding: 10px 18px; font-size: 13px;">Verifikasi Tanda Tangan</button></div>
+            </form>
+            {% if sig_result %}
+                <div class="sig-box {% if sig_result.valid %}sig-valid{% else %}sig-invalid{% endif %}">
+                    <div><b>Status:</b> {{ sig_result.status }}{% if sig_result.source_name %} — <b>{{ sig_result.source_name }}</b>{% endif %}</div>
+                    <div><b>Keterangan:</b> {{ sig_result.message }}</div>
+                    {% if sig_result.signer %}<div><b>Penandatangan:</b> {{ sig_result.signer }} ({{ sig_result.signer_label }})</div>{% endif %}
+                    {% if sig_result.signed_at %}<div><b>Waktu Tanda Tangan (UTC):</b> {{ sig_result.signed_at }}</div>{% endif %}
+                    {% if sig_result.doc_hash %}<div style="font-family: monospace; font-size: 11px; margin-top: 4px; word-break: break-all;"><b>SHA-256:</b> {{ sig_result.doc_hash }}</div>{% endif %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="card full-width" id="my-keys-section">
+            <div class="card-header">
+                <h3>8. Kunci RSA-2048 Saya (Tanda Tangan Digital & Pertukaran Kunci)</h3>
+                <span class="step-tag">RSA-2048 PEM</span>
+            </div>
+            {% if key_notice %}
+                <div class="sig-box {% if key_notice.ok %}sig-valid{% else %}sig-invalid{% endif %}" style="margin-bottom: 14px;">{{ key_notice.msg }}</div>
+            {% endif %}
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px;">
+                <div>
+                    <label>Public Key Saya (PEM — dipakai orang lain untuk enkripsi kunci / verifikasi TTD):</label>
+                    <textarea id="my-pub-key" readonly>{{ my_pub_pem }}</textarea>
+                    <div class="key-copy-box">
+                        <button type="button" class="btn-copy" onclick="copyKey('my-pub-key')">Salin Public Key</button>
+                        <a href="/keys/download/public" class="btn-mini">Download Public .pem</a>
+                    </div>
+                </div>
+                <div>
+                    <label>Private Key Saya (PEM — dipakai untuk menandatangani PDF & dekripsi kunci RSA):</label>
+                    <textarea id="my-priv-key" readonly>{{ my_priv_pem }}</textarea>
+                    <div class="key-copy-box">
+                        <button type="button" class="btn-copy" onclick="copyKey('my-priv-key')">Salin Private Key</button>
+                        <a href="/keys/download/private" class="btn-mini">Download Private .pem</a>
+                        <form action="/keys/update_private" method="POST" style="display:inline;">
+                            <input type="hidden" name="key_action" value="regen">
+                            <button type="submit" class="btn-mini-alt">Generate Ulang RSA-2048</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <form action="/keys/update_private" method="POST">
+                <input type="hidden" name="key_action" value="save_custom">
+                <div class="form-group">
+                    <label>Input / Paste Private Key PEM Sendiri (Opsional — jika ingin memakai kunci privat kustom):</label>
+                    <textarea name="custom_private_key" placeholder="-----BEGIN RSA PRIVATE KEY----- ... -----END RSA PRIVATE KEY-----"></textarea>
+                </div>
+                <button type="submit" class="btn-blue" style="width: auto; padding: 9px 18px;">Simpan Private Key Kustom</button>
+            </form>
+        </div>
+
     </div>
 
     <script>
         const accessSummary = {{ user_access_summary | tojson }};
-
         function copyKey(inputId) {
             const copyText = document.getElementById(inputId);
             copyText.select();
-            copyText.setSelectionRange(0, 99999);
+            copyText.setSelectionRange(0, 999999);
             navigator.clipboard.writeText(copyText.value);
-            alert("Kode berhasil disalin ke clipboard!");
+            alert("Kode / kunci berhasil disalin ke clipboard!");
         }
-
         function handleModeOrUserChange() {
             const selector = document.getElementById("mode-selector");
             const fileSelect = document.getElementById("approved-file-select");
             const statusBox = document.getElementById("user-access-status");
             const val = selector.value;
-
             fileSelect.innerHTML = "";
-
             if (val === "direct") {
                 const opt = document.createElement("option");
                 opt.value = "";
@@ -596,10 +416,8 @@
                 statusBox.innerHTML = "Mode awal: <b>Otomatis dari Kode Bagi Langsung</b>. Pilih user di dropdown kiri untuk melihat file yang sudah di-acc.";
                 return;
             }
-
             const targetUser = val.replace("user:", "");
             const info = accessSummary[targetUser] || { approved_files: [], pending_count: 0, has_any_req: false };
-
             if (info.approved_files.length > 0) {
                 info.approved_files.forEach(fname => {
                     const opt = document.createElement("option");
@@ -607,25 +425,19 @@
                     opt.textContent = fname;
                     fileSelect.appendChild(opt);
                 });
-                if (info.pending_count > 0) {
-                    statusBox.innerHTML = `User <b>${targetUser.toUpperCase()}</b> menyetujui <b>${info.approved_files.length}</b> file, namun masih ada <b>file belum disetujui: ${info.pending_count}</b>.`;
-                } else {
-                    statusBox.innerHTML = `User <b>${targetUser.toUpperCase()}</b> menyetujui <b>${info.approved_files.length}</b> file untuk kamu.`;
-                }
+                statusBox.innerHTML = info.pending_count > 0
+                    ? `User <b>${targetUser.toUpperCase()}</b> menyetujui <b>${info.approved_files.length}</b> file, namun masih ada <b>file belum disetujui: ${info.pending_count}</b>.`
+                    : `User <b>${targetUser.toUpperCase()}</b> menyetujui <b>${info.approved_files.length}</b> file untuk kamu.`;
             } else {
                 const opt = document.createElement("option");
                 opt.value = "";
                 opt.textContent = "Belum ada request file yang disetujui";
                 fileSelect.appendChild(opt);
-
-                if (info.pending_count > 0) {
-                    statusBox.innerHTML = `Belum ada request file yang disetujui dari <b>${targetUser.toUpperCase()}</b> — <b>file belum disetujui: ${info.pending_count}</b>.`;
-                } else {
-                    statusBox.innerHTML = `Belum ada request file yang disetujui dari <b>${targetUser.toUpperCase()}</b> (file belum disetujui: 0).`;
-                }
+                statusBox.innerHTML = info.pending_count > 0
+                    ? `Belum ada request file yang disetujui dari <b>${targetUser.toUpperCase()}</b> — <b>file belum disetujui: ${info.pending_count}</b>.`
+                    : `Belum ada request file yang disetujui dari <b>${targetUser.toUpperCase()}</b> (file belum disetujui: 0).`;
             }
         }
-
         handleModeOrUserChange();
     </script>
 
