@@ -31,7 +31,7 @@
         }
         .topbar-title h1 { font-size: 18px; font-weight: 700; }
         .topbar-title p { font-size: 11px; color: #cce0ff; }
-        
+
         .topbar-right { display: flex; align-items: center; gap: 16px; }
         .user-pill {
             background: rgba(255,255,255,0.15);
@@ -64,7 +64,7 @@
         }
 
         .container {
-            max-width: 1150px;
+            max-width: 1180px;
             margin: 25px auto;
             padding: 0 20px;
             display: grid;
@@ -110,19 +110,22 @@
             font-size: 13px;
             background: #fafafa;
         }
+        select[multiple] {
+            min-height: 86px;
+            padding: 6px 10px;
+        }
         select:focus, input:focus { outline: none; border-color: #0056b3; background: #fff; }
 
         .btn-primary {
             background: #ee4d2d;
             color: white;
             border: none;
-            padding: 10px 18px;
+            padding: 10px 16px;
             border-radius: 6px;
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
             transition: 0.2s;
-            width: 100%;
         }
         .btn-primary:hover { background: #d73211; }
 
@@ -153,6 +156,32 @@
         }
         .btn-approve:hover { background: #218838; }
 
+        .btn-mini {
+            background: #0056b3;
+            color: white;
+            border: none;
+            padding: 6px 9px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-mini:hover { background: #003d80; }
+
+        .btn-mini-alt {
+            background: #595959;
+            color: white;
+            border: none;
+            padding: 6px 9px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-mini-alt:hover { background: #333; }
+
         table { width: 100%; border-collapse: collapse; margin-top: 8px; }
         th {
             background: #f0f5ff;
@@ -175,6 +204,7 @@
             border-radius: 12px;
             font-size: 11px;
             font-weight: 700;
+            display: inline-block;
         }
         .status-pending { background: #fff7e6; color: #d46b08; border: 1px solid #ffd591; }
         .status-approved { background: #f6ffed; color: #389e0d; border: 1px solid #b7eb8f; }
@@ -182,6 +212,8 @@
         .key-copy-box {
             display: flex;
             gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
             margin-top: 6px;
         }
         .key-copy-box input {
@@ -191,18 +223,62 @@
             border: 1px solid #b7eb8f;
             color: #135200;
             padding: 6px 8px;
+            min-width: 140px;
+            flex: 1;
         }
         .btn-copy {
             background: #003366;
             color: white;
             border: none;
-            padding: 0 12px;
+            padding: 6px 10px;
             border-radius: 5px;
             font-size: 11px;
             font-weight: 600;
             cursor: pointer;
+            white-space: nowrap;
         }
         .btn-copy:hover { background: #0056b3; }
+
+        .note-box {
+            background: #f8fafc;
+            border-left: 3px solid #0056b3;
+            padding: 7px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .status-hint {
+            margin-top: 6px;
+            font-size: 12px;
+            padding: 7px 10px;
+            border-radius: 6px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+        }
+
+        .preview-box {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 14px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 360px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+        .preview-img {
+            max-width: 100%;
+            max-height: 340px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin-top: 10px;
+        }
 
         @media (max-width: 850px) {
             .container { grid-template-columns: 1fr; }
@@ -220,14 +296,19 @@
             </div>
         </div>
         <div class="topbar-right">
-            <div class="user-pill">👤 Masuk sebagai: <b>{{ current_user | upper }}</b></div>
+            <div class="user-pill">
+                Masuk sebagai: <b>{{ current_user | upper }}</b>
+                {% if users_db and current_user in users_db %}
+                    ({{ users_db[current_user].label }})
+                {% endif %}
+            </div>
             <a href="/logout" class="btn-logout">Keluar</a>
         </div>
     </div>
 
     <div class="sub-banner">
-        <span>💡 <b>Info:</b> Kunci RSA otomatis aktif untuk akun <b>{{ current_user | upper }}</b>. Silakan gunakan fitur di bawah sesuai kebutuhan tugasmu.</span>
-        <span>Total Berkas Teredam (.enc): <b>{{ files | length }} file</b></span>
+        <span><b>Info:</b> File milikmu: <b>{{ my_files | length }} file</b>. Kamu bisa pilih 1 atau beberapa file saat menyetujui request.</span>
+        <span>Total Berkas Server (.enc): <b>{{ files | length }} file</b></span>
     </div>
 
     <div class="container">
@@ -240,83 +321,116 @@
             </div>
             <form action="/upload" method="POST" enctype="multipart/form-data">
                 <div class="form-group">
-                    <label>Pilih file yang mau diamankan (PDF, KTP, Foto):</label>
+                    <label>Pilih file yang mau diamankan (PDF, KTP, Foto, Teks):</label>
                     <input type="file" name="file" required>
                 </div>
-                <button type="submit" class="btn-blue">🔒 Upload & Enkripsi File</button>
+                <button type="submit" class="btn-blue">Upload & Enkripsi File</button>
             </form>
         </div>
 
-        <!-- CARD 2 -->
+        <!-- CARD 2: REQUEST AKSES + NOTE BEBAS -->
         <div class="card accent-orange">
             <div class="card-header">
-                <h3>2. Request Akses File ke Akun Lain</h3>
-                <span class="step-tag orange">REQUEST</span>
+                <h3>2. Request Akses ke Akun Lain</h3>
+                <span class="step-tag orange">REQUEST + NOTE</span>
             </div>
             <form action="/request_data" method="POST">
-                <div class="form-group">
-                    <label>Mau minta akses file dari siapa?</label>
-                    <select name="target_user" required>
-                        {% for u in other_users %}
-                            <option value="{{ u }}">User: {{ u | upper }}</option>
-                        {% endfor %}
-                    </select>
+                <div style="display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; margin-bottom: 14px;">
+                    <div>
+                        <label>Minta akses ke siapa?</label>
+                        <select name="target_user" required>
+                            {% for u in other_users %}
+                                <option value="{{ u }}">
+                                    {{ u | upper }}{% if users_db and u in users_db %} ({{ users_db[u].label }}){% endif %}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label>Catatan / Note Permintaan (Bebas)</label>
+                        <input type="text" name="request_note" placeholder="cth: halo saya karyawan a mau minta req file data karyawan b">
+                    </div>
                 </div>
-                <button type="submit" class="btn-primary">📩 Kirim Permintaan Akses</button>
+                <button type="submit" class="btn-primary" style="width: 100%;">Kirim Permintaan Akses</button>
             </form>
         </div>
 
-        <!-- CARD 3 -->
+        <!-- CARD 3: PERMINTAAN MASUK & MULTI-FILE APPROVAL -->
         <div class="card full-width">
             <div class="card-header">
-                <h3>3. Permintaan Masuk & Persetujuan Kunci (Asimetris RSA)</h3>
+                <h3>3. Permintaan Masuk & Persetujuan Kunci (Bisa Pilih Banyak File)</h3>
                 <span class="step-tag">RSA PUBLIC KEY</span>
             </div>
             <table>
                 <thead>
                     <tr>
-                        <th style="width: 15%;">Peminta</th>
-                        <th style="width: 15%;">Status</th>
-                        <th>Aksi Berbagi Kunci Terenkripsi</th>
+                        <th style="width: 20%;">Peminta</th>
+                        <th style="width: 14%;">Status</th>
+                        <th>Catatan & Aksi Berbagi Kunci (File Milikmu)</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% set ns = namespace(found=false) %}
                     {% for req in shared_requests %}
+                        {% set real_idx = loop.index0 %}
                         {% if req.target == current_user %}
                         {% set ns.found = true %}
                         <tr>
-                            <td><b>👤 {{ req.requester | upper }}</b></td>
                             <td>
-                                {% if req.status == 'Pending' %}
-                                    <span class="badge-status status-pending">⏳ Belum Disetujui</span>
-                                {% else %}
-                                    <span class="badge-status status-approved">✅ Kunci Siap</span>
+                                <b>{{ req.requester | upper }}</b>
+                                {% if users_db and req.requester in users_db %}
+                                    <div style="font-size: 11px; color: #666;">{{ users_db[req.requester].label }}</div>
                                 {% endif %}
                             </td>
                             <td>
                                 {% if req.status == 'Pending' %}
-                                    {% if files %}
-                                        <!-- Perhatikan bagian action di bawah ini sudah menggunakan /{{ loop.index0 }} -->
-                                        <form action="/share_key/{{ req.requester }}/{{ loop.index0 }}" method="POST" style="display: flex; gap: 10px; align-items: center;">
-                                            <select name="file_to_share" required style="flex: 1;">
-                                                {% for f in files %}
-                                                    <option value="{{ f }}">{{ f }}</option>
-                                                {% endfor %}
-                                            </select>
-                                            <button type="submit" class="btn-approve">🔑 Setujui & Enkripsi Kunci</button>
+                                    <span class="badge-status status-pending">Belum Disetujui</span>
+                                {% else %}
+                                    <span class="badge-status status-approved">Disetujui</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if req.note %}
+                                    <div class="note-box"><b>Note:</b> {{ req.note }}</div>
+                                {% endif %}
+
+                                {% if req.status == 'Pending' %}
+                                    {% if my_files %}
+                                        <form action="/share_key/{{ req.requester }}/{{ real_idx }}" method="POST" style="display: flex; gap: 10px; align-items: flex-start;">
+                                            <div style="flex: 1;">
+                                                <label style="font-size: 11px; color: #555; margin-bottom: 4px;">
+                                                    Pilih file milikmu (bisa pilih lebih dari 1 pakai Ctrl/Shift):
+                                                </label>
+                                                <select name="files_to_share" multiple required>
+                                                    {% for f in my_files %}
+                                                        <option value="{{ f }}">{{ f }}</option>
+                                                    {% endfor %}
+                                                </select>
+                                            </div>
+                                            <button type="submit" class="btn-approve" style="margin-top: 20px;">Setujui & Enkripsi Kunci</button>
                                         </form>
                                     {% else %}
-                                        <span style="color: #cf1322; font-size: 12px;">⚠️ Upload file dulu di kotak nomor 1 ya!</span>
+                                        <span style="color: #cf1322; font-size: 12px;">Kamu belum punya file sendiri! Upload file dulu di kotak nomor 1 sebelum menyetujui.</span>
                                     {% endif %}
                                 {% else %}
                                     <div style="font-size: 12px; color: #389e0d; font-weight: 600; margin-bottom: 4px;">
-                                        File dibagi: <b>{{ req.filename }}</b>. Salin kunci terenkripsi ini untuk diberikan ke peminta:
+                                        File disetujui ({{ req.granted_files | length if req.granted_files else 1 }} file):
                                     </div>
-                                    <div class="key-copy-box">
-                                        <input type="text" id="key-{{ loop.index }}" value="{{ req.encrypted_key }}" readonly>
-                                        <button type="button" class="btn-copy" onclick="copyKey('key-{{ loop.index }}')">Salin Kunci</button>
-                                    </div>
+                                    {% if req.granted_files %}
+                                        {% for gf in req.granted_files %}
+                                            <div style="font-size: 12px; margin-top: 6px;"><b>{{ gf.filename }}</b></div>
+                                            <div class="key-copy-box">
+                                                <input type="text" id="key-{{ real_idx }}-{{ loop.index0 }}" value="{{ gf.encrypted_key }}" readonly>
+                                                <button type="button" class="btn-copy" onclick="copyKey('key-{{ real_idx }}-{{ loop.index0 }}')">Salin Kunci</button>
+                                            </div>
+                                        {% endfor %}
+                                    {% else %}
+                                        <div style="font-size: 12px;"><b>{{ req.filename }}</b></div>
+                                        <div class="key-copy-box">
+                                            <input type="text" id="key-{{ real_idx }}" value="{{ req.encrypted_key }}" readonly>
+                                            <button type="button" class="btn-copy" onclick="copyKey('key-{{ real_idx }}')">Salin Kunci</button>
+                                        </div>
+                                    {% endif %}
                                 {% endif %}
                             </td>
                         </tr>
@@ -333,79 +447,186 @@
             </table>
         </div>
 
-        <!-- CARD 4 -->
+        <!-- CARD 4: BUKA BERKAS BERSAMA (DROPDOWN USER & FILE DI-ACC) -->
         <div class="card full-width accent-orange">
             <div class="card-header">
-                <h3>4. Buka Berkas Bersama (Menggunakan Private Key RSA Kamu)</h3>
-                <span class="step-tag orange">RSA PRIVATE KEY DECRYPTION</span>
+                <h3>4. Buka Berkas Bersama (Hanya File yang Di-ACC atau Kode Bagi Langsung)</h3>
+                <span class="step-tag orange">APPROVED / DIRECT DECRYPT</span>
             </div>
-            <form action="/decrypt_shared" method="POST" style="display: grid; grid-template-columns: 1fr 2fr auto; gap: 12px; align-items: end;">
+            <form action="/decrypt_shared" method="POST" style="display: grid; grid-template-columns: 1fr 1.2fr 1.6fr auto auto; gap: 10px; align-items: end;">
                 <div>
-                    <label>Pilih Berkas .enc:</label>
-                    <select name="filename" required>
-                        {% if files %}
-                            {% for f in files %}
-                                <option value="{{ f }}">{{ f }}</option>
-                            {% endfor %}
-                        {% else %}
-                            <option value="">Tidak ada berkas tersedia</option>
-                        {% endif %}
+                    <label>Sumber / Kode Awal:</label>
+                    <select id="mode-selector" onchange="handleModeOrUserChange()">
+                        <option value="direct">-- Otomatis dari Kode Bagi Langsung --</option>
+                        {% for u in other_users %}
+                            <option value="user:{{ u }}">
+                                {{ u | upper }}{% if users_db and u in users_db %} ({{ users_db[u].label }}){% endif %}
+                            </option>
+                        {% endfor %}
                     </select>
                 </div>
                 <div>
-                    <label>Paste Kunci Terenkripsi dari Pemilik File:</label>
-                    <input type="text" name="encrypted_key" placeholder="Tempel string kunci Base64 di sini..." required>
+                    <label>Berkas yang Di-ACC:</label>
+                    <select name="filename" id="approved-file-select">
+                        <option value="">-- Otomatis dari Kode Bagi Langsung --</option>
+                    </select>
                 </div>
                 <div>
-                    <button type="submit" class="btn-primary" style="padding: 10px 22px;">🔓 Dekripsi & Download</button>
+                    <label>Paste Kode Bagi Langsung (DIR:...) atau Kunci RSA:</label>
+                    <input type="text" name="encrypted_key" placeholder="Tempel kode DIR:... atau kunci RSA hasil approve..." required>
+                </div>
+                <div>
+                    <button type="submit" name="action" value="view" class="btn-blue" style="padding: 10px 14px; width: auto;">Lihat Hasil Dekripsi</button>
+                </div>
+                <div>
+                    <button type="submit" name="action" value="download" class="btn-primary" style="padding: 10px 16px;">Dekripsi & Download</button>
                 </div>
             </form>
+            <div id="user-access-status" class="status-hint">
+                Mode awal: <b>Otomatis dari Kode Bagi Langsung</b>. Pilih salah satu user di dropdown kiri untuk melihat file yang sudah di-acc.
+            </div>
         </div>
 
-        <!-- CARD 5 -->
+        <!-- CARD 5: RIWAYAT ENKRIPSI & AKSES FILE -->
         <div class="card full-width">
             <div class="card-header">
-                <h3>5. Riwayat Kinerja Enkripsi (Benchmark)</h3>
-                <span class="step-tag">LOG</span>
+                <h3>5. Riwayat Kinerja Enkripsi & Akses File</h3>
+                <span class="step-tag">LOG & KODE</span>
             </div>
             <table>
                 <thead>
                     <tr>
                         <th>Nama Berkas</th>
+                        <th>Pemilik</th>
+                        <th>Sumber</th>
                         <th>Ukuran</th>
-                        <th>Algoritma</th>
-                        <th>Waktu Eksekusi</th>
+                        <th>Kode Bagi Langsung & Aksi File Sendiri</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% if logs %}
                         {% for log in logs %}
+                        {% set row_idx = loop.index0 %}
                         <tr>
                             <td><b>{{ log.filename }}</b></td>
+                            <td>{{ log.owner | upper }}</td>
+                            <td><span class="step-tag">{{ log.relation }}</span></td>
                             <td>{{ log.size }} bytes</td>
-                            <td><span class="step-tag">{{ log.cipher }}</span></td>
-                            <td>{{ log.time }} detik</td>
+                            <td>
+                                {% if log.direct_code %}
+                                    <div class="key-copy-box" style="margin-top: 0;">
+                                        <input type="text" id="dir-code-{{ row_idx }}" value="{{ log.direct_code }}" readonly>
+                                        <button type="button" class="btn-copy" onclick="copyKey('dir-code-{{ row_idx }}')">Salin Kode</button>
+                                        <form action="/view_own/{{ log.enc_filename }}" method="POST" style="display:inline;">
+                                            <input type="hidden" name="mode" value="plain">
+                                            <button type="submit" class="btn-mini">Lihat Plaintext</button>
+                                        </form>
+                                        <form action="/view_own/{{ log.enc_filename }}" method="POST" style="display:inline;">
+                                            <input type="hidden" name="mode" value="enc">
+                                            <button type="submit" class="btn-mini-alt">Lihat Enkripsi</button>
+                                        </form>
+                                        <form action="/decrypt_own/{{ log.enc_filename }}" method="POST" style="display:inline;">
+                                            <button type="submit" class="btn-approve" style="padding: 6px 9px; font-size: 11px;">Download</button>
+                                        </form>
+                                    </div>
+                                {% else %}
+                                    <span style="font-size: 12px; color: #666;">Gunakan tombol <b>Lihat Hasil Dekripsi</b> di kotak #4</span>
+                                {% endif %}
+                            </td>
                         </tr>
                         {% endfor %}
                     {% else %}
                         <tr>
-                            <td colspan="4" style="text-align: center; color: #888;">Belum ada catatan uji coba enkripsi.</td>
+                            <td colspan="5" style="text-align: center; color: #888;">Belum ada riwayat enkripsi untuk file yang kamu upload atau request aksesnya.</td>
                         </tr>
                     {% endif %}
                 </tbody>
             </table>
         </div>
 
+        <!-- CARD 6: PREVIEW KONTEN FILE -->
+        {% if preview %}
+        <div class="card full-width" id="preview-section">
+            <div class="card-header">
+                <h3>6. Preview File: {{ preview.title }} — {{ preview.filename }}</h3>
+                <span class="step-tag">{{ preview.mime }} ({{ preview.size }} bytes)</span>
+            </div>
+
+            {% if preview.data_url %}
+                <img src="{{ preview.data_url }}" alt="Preview Gambar" class="preview-img">
+            {% endif %}
+
+            {% if preview.text_content is not none %}
+                <div class="preview-box">{{ preview.text_content }}</div>
+            {% elif not preview.data_url %}
+                <p style="font-size: 13px; color: #555; margin-bottom: 8px;">
+                    File biner / non-teks (cuplikan hex bytes awal):
+                </p>
+                <div class="preview-box">{{ preview.hex_preview }}</div>
+            {% endif %}
+        </div>
+        {% endif %}
+
     </div>
 
     <script>
+        const accessSummary = {{ user_access_summary | tojson }};
+
         function copyKey(inputId) {
             const copyText = document.getElementById(inputId);
             copyText.select();
             copyText.setSelectionRange(0, 99999);
             navigator.clipboard.writeText(copyText.value);
-            alert("✨ Kunci berhasil disalin ke clipboard! Silakan dibagikan.");
+            alert("Kode berhasil disalin ke clipboard!");
         }
+
+        function handleModeOrUserChange() {
+            const selector = document.getElementById("mode-selector");
+            const fileSelect = document.getElementById("approved-file-select");
+            const statusBox = document.getElementById("user-access-status");
+            const val = selector.value;
+
+            fileSelect.innerHTML = "";
+
+            if (val === "direct") {
+                const opt = document.createElement("option");
+                opt.value = "";
+                opt.textContent = "-- Otomatis dari Kode Bagi Langsung --";
+                fileSelect.appendChild(opt);
+                statusBox.innerHTML = "Mode awal: <b>Otomatis dari Kode Bagi Langsung</b>. Pilih user di dropdown kiri untuk melihat file yang sudah di-acc.";
+                return;
+            }
+
+            const targetUser = val.replace("user:", "");
+            const info = accessSummary[targetUser] || { approved_files: [], pending_count: 0, has_any_req: false };
+
+            if (info.approved_files.length > 0) {
+                info.approved_files.forEach(fname => {
+                    const opt = document.createElement("option");
+                    opt.value = fname;
+                    opt.textContent = fname;
+                    fileSelect.appendChild(opt);
+                });
+                if (info.pending_count > 0) {
+                    statusBox.innerHTML = `User <b>${targetUser.toUpperCase()}</b> menyetujui <b>${info.approved_files.length}</b> file, namun masih ada <b>file belum disetujui: ${info.pending_count}</b>.`;
+                } else {
+                    statusBox.innerHTML = `User <b>${targetUser.toUpperCase()}</b> menyetujui <b>${info.approved_files.length}</b> file untuk kamu.`;
+                }
+            } else {
+                const opt = document.createElement("option");
+                opt.value = "";
+                opt.textContent = "Belum ada request file yang disetujui";
+                fileSelect.appendChild(opt);
+
+                if (info.pending_count > 0) {
+                    statusBox.innerHTML = `Belum ada request file yang disetujui dari <b>${targetUser.toUpperCase()}</b> — <b>file belum disetujui: ${info.pending_count}</b>.`;
+                } else {
+                    statusBox.innerHTML = `Belum ada request file yang disetujui dari <b>${targetUser.toUpperCase()}</b> (file belum disetujui: 0).`;
+                }
+            }
+        }
+
+        handleModeOrUserChange();
     </script>
 
 </body>

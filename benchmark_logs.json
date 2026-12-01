@@ -1,0 +1,10 @@
+[
+  {
+    "filename": "requirements.txt",
+    "enc_filename": "hrd__requirements.txt.aes.enc",
+    "owner": "hrd",
+    "size": 15,
+    "cipher": "AES-CBC",
+    "time": 0.05587
+  }
+]
